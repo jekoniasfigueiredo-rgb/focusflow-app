@@ -30,7 +30,7 @@ jobs:
       run: flutter pub get
 
     - name: Compilar App Bundle (.aab)
-      run: flutter build appbundle --release
+      run: flutter build appbundle --release --no-tree-shake-icons
 
     - name: Disponibilizar o .aab para download
       uses: actions/upload-artifact@v4

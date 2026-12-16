@@ -28,18 +28,9 @@ jobs:
     - name: Obter dependencias
       run: flutter pub get
 
-    - name: Gerar chave de assinatura
+    - name: Gerar chave de assinatura de release
       run: |
-        keytool -genkeypair -v \
-          -keystore android/app/upload-keystore.jks \
-          -storetype JKS \
-          -keyalg RSA -keysize 2048 -validity 10000 \
-          -alias upload \
-          -storepass focusflow2026 -keypass focusflow2026 \
-          -dname "CN=FocusFlow Pro, OU=Dev, O=FocusFlow, L=Sao Paulo, S=SP, C=BR"
-
-    - name: Configurar key.properties
-      run: |
+        keytool -genkeypair -v           -keystore android/app/upload-keystore.jks           -storetype JKS           -keyalg RSA -keysize 2048 -validity 10000           -alias upload           -storepass focusflow2026 -keypass focusflow2026           -dname "CN=FocusFlow Pro, OU=Dev, O=FocusFlow, L=Sao Paulo, S=SP, C=BR"
         cat > android/key.properties <<EOF
         storePassword=focusflow2026
         keyPassword=focusflow2026

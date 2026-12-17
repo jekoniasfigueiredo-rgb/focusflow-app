@@ -259,7 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Assinar R$ 9,90 / mes',
+                child: const Text('Assinar R\$ 9,90 / mes',
                     style: TextStyle(
                         color: Colors.white, fontWeight: FontWeight.bold)),
               ),

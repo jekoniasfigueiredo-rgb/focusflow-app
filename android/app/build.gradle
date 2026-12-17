@@ -70,3 +70,5 @@ android {
 flutter {
     source '../..'
 }
+
+}

@@ -1,4 +1,4 @@
-name: Build App Bundle (AAB)
+name:name: Build App Bundle (AAB)
 
 on:
   push:
@@ -51,5 +51,8 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: focusflow-release-aab
+        path: build/app/outputs/bundle/release/app-release.aab
+        retention-days: 30
+
         path: build/app/outputs/bundle/release/app-release.aab
         retention-days: 30

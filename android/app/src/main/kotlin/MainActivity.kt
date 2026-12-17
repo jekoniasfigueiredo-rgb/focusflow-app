@@ -1,4 +1,4 @@
-package com.focusflow.proapp
+package com.allanfigueiredo.focusflow
 
 import io.flutter.embedding.android.FlutterActivity
 

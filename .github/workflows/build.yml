@@ -68,3 +68,5 @@ jobs:
         name: upload-certificate
         path: android/app/upload_certificate.pem
         retention-days: 30
+te.pem
+        retention-days: 30

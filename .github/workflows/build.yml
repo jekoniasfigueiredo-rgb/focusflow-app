@@ -28,32 +28,21 @@ jobs:
     - name: Obter dependencias
       run: flutter pub get
 
-    - name: Restaurar chave de assinatura fixa
-      env:
-        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+    - name: Restaurar keystore
+      run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/upload-keystore.jks
+
+    - name: Restaurar key.properties
       run: |
-        if [ -z "$KEYSTORE_BASE64" ]; then
-          echo "ERRO: secret KEYSTORE_BASE64 nao configurada"
-          exit 1
-        fi
-        echo "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
-        cat > android/key.properties <<EOF
-        storePassword=${{ secrets.KEYSTORE_PASSWORD }}
-        keyPassword=${{ secrets.KEY_PASSWORD }}
-        keyAlias=${{ secrets.KEY_ALIAS }}
-        storeFile=upload-keystore.jks
-        EOF
+        echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}" > android/key.properties
+        echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> android/key.properties
+        echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> android/key.properties
+        echo "storeFile=upload-keystore.jks" >> android/key.properties
 
     - name: Compilar App Bundle (.aab)
       run: flutter build appbundle --release --no-tree-shake-icons
 
     - name: Exportar certificado de upload
-      run: |
-        keytool -export -rfc \
-          -keystore android/app/upload-keystore.jks \
-          -alias ${{ secrets.KEY_ALIAS }} \
-          -file android/app/upload_certificate.pem \
-          -storepass ${{ secrets.KEYSTORE_PASSWORD }}
+      run: keytool -export -rfc -keystore android/app/upload-keystore.jks -alias ${{ secrets.KEY_ALIAS }} -file android/app/upload_certificate.pem -storepass ${{ secrets.KEYSTORE_PASSWORD }}
 
     - name: Disponibilizar o .aab para download
       uses: actions/upload-artifact@v4
@@ -67,6 +56,4 @@ jobs:
       with:
         name: upload-certificate
         path: android/app/upload_certificate.pem
-        retention-days: 30
-te.pem
         retention-days: 30
